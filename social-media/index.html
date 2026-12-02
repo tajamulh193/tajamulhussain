@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tujummal Hussain Social Media and Content</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: dark gradient hero with floating post cards, tabbed sample projects with animated mock-ups */
+:root{
+--bg:#0b0d1a; --surface:#151930; --ink:#eef0fb; --muted:#a3a9c9; --line:#272c4c;
+--accent:#8e9bff; --accent2:#b58cff; --accent3:#ff8a70; --accent4:#3fd6a6; --soft:#1c2250; --accent-ink:#0d0f1c;
+--hero1:#0d1240; --hero2:#3a1a8f; --hero3:#a82a6c; --blob1:#2fb8ff; --blob2:#ff6a4d; --hero-ink:#ffffff;
+--display:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif; --body:'Instrument Sans','Helvetica Neue',Arial,sans-serif;
+color-scheme:dark;
+}
+/* palettes (dark) */
+:root[data-palette="emerald"]{--accent:#3fd6a6;--accent2:#5ab4ff;--accent3:#ffc247;--accent4:#8e9bff;--soft:#10332e;--hero1:#04221f;--hero2:#0b6b5e;--hero3:#1b6ca8;--blob1:#2fe0a8;--blob2:#ffc247}
+:root[data-palette="sunset"]{--accent:#ff8a5c;--accent2:#ff6b9d;--accent3:#ffc247;--accent4:#3fd6a6;--soft:#3a1c28;--hero1:#2d0a20;--hero2:#9b2c46;--hero3:#e8590c;--blob1:#ff8a5c;--blob2:#ffd43b}
+:root[data-palette="slate"]{--accent:#6db3ff;--accent2:#9fb3c8;--accent3:#e6c453;--accent4:#3fd6a6;--soft:#14233b;--hero1:#070d1a;--hero2:#1f3a5f;--hero3:#2b5d8a;--blob1:#4aa3ff;--blob2:#e6c453}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent3);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+/* hero */
+.hero{background:linear-gradient(135deg,var(--hero1),var(--hero2) 70%,var(--hero3));color:var(--hero-ink);position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:drift 14s ease-in-out infinite alternate}
+.hero::before{width:380px;height:380px;background:var(--blob1);left:-80px;top:-100px}
+.hero::after{width:320px;height:320px;background:var(--blob2);right:-60px;bottom:-120px;animation-delay:-6s}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(60px,40px)}}
+.hero .wrap{position:relative;z-index:1}
+.bar{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:18px 0;flex-wrap:wrap}
+.mark{font:800 19px var(--display);letter-spacing:-.01em}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+nav a{color:#e6e8ff;text-decoration:none;opacity:.85;transition:opacity .2s}
+nav a:hover{opacity:1}
+.herogrid{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center;padding:36px 0 64px}
+.pill{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;margin-bottom:18px}
+.pill i{width:8px;height:8px;border-radius:50%;background:#5df2b4;animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(93,242,180,.7)}100%{box-shadow:0 0 0 10px rgba(93,242,180,0)}}
+.hero h1{font:800 clamp(36px,6vw,62px)/1.02 var(--display);letter-spacing:-.03em;margin:0 0 18px;text-wrap:balance}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#8fe3ff,#ffb199,#ffd36e);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.lead{font-size:19px;max-width:54ch;margin:0 0 26px;color:#eceeff}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid rgba(255,255,255,.6);color:#fff;font-size:16px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:#fff;color:#2a1b86;border-color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.stack{position:relative;height:500px}
+.fcard{position:absolute;background:var(--surface);color:var(--ink);border-radius:16px;box-shadow:0 18px 40px rgba(8,10,40,.35);padding:14px;width:230px;animation:float 6s ease-in-out infinite}
+.fcard b{font:700 14px var(--display);display:block;margin-bottom:6px}
+.fcard .ph{height:84px;border-radius:10px;margin-bottom:8px}
+.fcard small{color:var(--muted);font-size:13px}
+.fc1{left:0;top:10px;animation-delay:0s}.fc1 .ph{background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.fc2{right:0;top:70px;animation-delay:-2s}.fc2 .ph{background:linear-gradient(135deg,var(--accent3),var(--accent2))}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.strip{background:var(--surface);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap}
+.strip div{display:inline-block;padding:14px 0;animation:marq 32s linear infinite}
+.strip span{display:inline-block;margin:0 22px;font-weight:600;color:var(--muted);font-size:15px}
+.strip span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent3);margin-right:10px}
+@keyframes marq{to{transform:translateX(-50%)}}
+section{padding:56px 0}
+h2{font:800 clamp(27px,4vw,40px)/1.1 var(--display);letter-spacing:-.025em;margin:0 0 10px;text-wrap:balance}
+.sub{color:var(--muted);max-width:66ch;margin:0 0 30px}
+h3{font:700 20px/1.25 var(--display);margin:0 0 6px;letter-spacing:-.01em}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card p{margin:0;color:var(--muted);font-size:16px}
+.svc{position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.svc:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(59,76,240,.18)}
+.svc::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--c,var(--accent))}
+.ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;font:800 18px var(--display);margin-bottom:12px;background:var(--c,var(--accent))}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--accent);background:var(--soft);border-radius:999px;padding:3px 11px;margin:0 6px 8px 0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:0;margin:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0b0d1a;font-weight:700;margin-bottom:10px}
+.steps p{margin:0;color:var(--muted);font-size:15.5px}
+.steps h3{font-size:18px}
+/* work */
+.band{background:linear-gradient(180deg,var(--soft),transparent)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{font:600 15px var(--body);padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:transform .15s}
+.tabs button:hover{transform:translateY(-2px)}
+.tabs button[aria-selected="true"]{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0b0d1a;border-color:transparent}
+.panel{display:none}
+.panel.on{display:block;animation:rise .45s ease both}
+@keyframes rise{from{opacity:.2;transform:translateY(10px)}to{opacity:1;transform:none}}
+.case{display:grid;grid-template-columns:1.1fr 1fr;gap:28px}
+.flag{display:inline-block;font-size:12.5px;font-weight:700;border:1px solid var(--accent3);border-radius:6px;padding:2px 8px;color:var(--accent3);margin-bottom:10px}
+.case ul{margin:12px 0 0;padding-left:20px}.case li{margin-bottom:7px}
+.mini{font:700 13px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 8px}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.post{border-radius:12px;padding:12px;color:#fff;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .25s}
+.post:hover{transform:rotate(-1.5deg) scale(1.04)}
+.post small{opacity:.85;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.post b{font:700 15px/1.2 var(--display)}
+.tree{display:grid;gap:6px;font-size:14.5px}
+.tree div{border-left:3px solid var(--accent);background:var(--bg);padding:7px 12px;border-radius:0 8px 8px 0}
+.tree div.l2{margin-left:18px;border-color:var(--accent2)}
+.tree div.l3{margin-left:36px;border-color:var(--accent3)}
+.cal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;font-size:13.5px}
+.cal div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px}
+.cal b{display:block;font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.chart{display:flex;align-items:flex-end;gap:8px;height:130px;padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;font-size:12px;color:var(--muted)}
+.chart i{display:block;width:100%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--accent3),var(--accent2));transform-origin:bottom;animation:grow 1s ease both}
+.chart div:nth-child(2) i{animation-delay:.08s}.chart div:nth-child(3) i{animation-delay:.16s}.chart div:nth-child(4) i{animation-delay:.24s}.chart div:nth-child(5) i{animation-delay:.32s}.chart div:nth-child(6) i{animation-delay:.4s}
+.note{font-size:14px;color:var(--muted);margin-top:12px}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:15.5px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:13.5px;text-transform:uppercase;letter-spacing:.04em}
+tbody tr{transition:background .2s}tbody tr:hover{background:var(--soft)}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools span{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:7px 14px;font-size:15px;transition:transform .2s,border-color .2s}
+.tools span:hover{transform:translateY(-3px);border-color:var(--accent)}
+footer{background:linear-gradient(135deg,var(--hero1),var(--hero2) 75%,var(--hero3));color:#fff;padding:56px 0 64px}
+footer .sub{color:#d9dcff}
+.contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.contact .card{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}
+.contact .card p{color:#e6e8ff}.contact a{color:#fff}
+.contact b{display:block;margin-bottom:4px}
+@media (max-width:860px){
+.herogrid,.case{grid-template-columns:1fr}
+.grid3,.grid2,.contact{grid-template-columns:1fr}
+.steps{grid-template-columns:1fr 1fr}
+.posts{grid-template-columns:1fr}
+}
+@media (max-width:480px){.steps{grid-template-columns:1fr}.cal{grid-template-columns:1fr 1fr}}
+/* themes switcher */
+.themes{display:flex;gap:8px;align-items:center;font-size:13px;color:#e6e8ff}
+.themes button{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.7);cursor:pointer;padding:0;transition:transform .2s}
+.themes button:hover{transform:scale(1.2)}
+.themes button[aria-pressed="true"]{outline:2px solid #fff;outline-offset:2px}
+.tc-indigo{background:linear-gradient(135deg,#3b4cf0,#8a3ffc)}.tc-emerald{background:linear-gradient(135deg,#0b8a6a,#1b6ca8)}.tc-sunset{background:linear-gradient(135deg,#d9480f,#c2255c)}.tc-slate{background:linear-gradient(135deg,#0f5fa8,#b8890b)}
+.right{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+/* portrait */
+.portrait{position:absolute;left:50%;top:0;transform:translateX(-50%);width:290px;height:290px;border-radius:50%;padding:5px;background:conic-gradient(from 0deg,var(--accent3),var(--accent),var(--accent2),var(--accent3));animation:spin 8s linear infinite}
+.portrait img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 12%;display:block;border:4px solid var(--hero1);animation:unspin 8s linear infinite}
+@keyframes spin{to{transform:translateX(-50%) rotate(360deg)}}
+@keyframes unspin{to{transform:rotate(-360deg)}}
+.stack .fc1{left:-10px;top:300px;width:210px}.stack .fc2{right:-10px;top:350px;width:210px}
+.roles{display:block;height:1.6em;position:relative;margin-bottom:14px;font-weight:600;font-size:18px;color:#ffe9b0}
+.roles span{position:absolute;left:0;top:0;opacity:0;animation:role 15s infinite}
+.roles span:nth-child(1){opacity:1;animation-delay:0s}
+.roles span:nth-child(2){animation-delay:3s}.roles span:nth-child(3){animation-delay:6s}.roles span:nth-child(4){animation-delay:9s}.roles span:nth-child(5){animation-delay:12s}
+@keyframes role{0%{opacity:0;transform:translateY(8px)}4%,20%{opacity:1;transform:none}24%,100%{opacity:0;transform:translateY(-8px)}}
+.roles span:nth-child(1){animation-name:role1}
+@keyframes role1{0%,20%{opacity:1;transform:none}24%,96%{opacity:0;transform:translateY(-8px)}100%{opacity:1;transform:none}}
+/* create section */
+.create{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:start}
+.phonewrap{display:grid;place-items:center;padding:10px 0}
+.phone{width:230px;height:430px;border-radius:34px;border:8px solid var(--ink);background:linear-gradient(160deg,var(--accent),var(--accent2) 60%,var(--accent3));position:relative;overflow:hidden;box-shadow:0 24px 50px rgba(20,22,41,.3);animation:float 6s ease-in-out infinite}
+.phone::before{content:"";position:absolute;top:8px;left:50%;width:70px;height:16px;border-radius:10px;background:var(--ink);transform:translateX(-50%);z-index:3}
+.phone .cap{position:absolute;left:14px;right:14px;bottom:78px;color:#fff;font:800 22px/1.15 var(--display);text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.phone .cap span{display:block;animation:cap 6s infinite;opacity:0;position:absolute;left:0;right:0;bottom:0}
+.phone .cap span:nth-child(1){animation-delay:0s}.phone .cap span:nth-child(2){animation-delay:2s}.phone .cap span:nth-child(3){animation-delay:4s}
+.phone .cap span:nth-child(1){opacity:1}
+@keyframes cap{0%{opacity:0;transform:translateY(10px) scale(.96)}6%,30%{opacity:1;transform:none}36%,100%{opacity:0}}
+.phone .play{position:absolute;left:50%;top:40%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.7);display:grid;place-items:center;animation:pulse2 2.4s infinite}
+.phone .play::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+@keyframes pulse2{0%{box-shadow:0 0 0 0 rgba(255,255,255,.5)}100%{box-shadow:0 0 0 24px rgba(255,255,255,0)}}
+.phone .prog{position:absolute;left:14px;right:14px;bottom:44px;height:4px;border-radius:4px;background:rgba(255,255,255,.35);overflow:hidden}
+.phone .prog i{display:block;height:100%;background:#fff;animation:prog 6s linear infinite}
+@keyframes prog{from{width:0}to{width:100%}}
+.phone .side{position:absolute;right:10px;bottom:110px;display:grid;gap:10px}
+.phone .side b{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.28);display:block}
+.phone .user{position:absolute;left:14px;bottom:18px;color:#fff;font-size:13px;font-weight:600}
+.stackcards{display:grid;gap:16px}
+.stackcards .card ul{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:15.5px}
+.stackcards .card li{margin-bottom:4px}
+/* build */
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.shot{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.shot:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(20,22,41,.18)}
+.shot .im{overflow:hidden;aspect-ratio:16/10;background:var(--soft)}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.shot:hover img{transform:scale(1.07)}
+.shot div.t{padding:14px 16px}
+.shot h3{font-size:17px;margin:0 0 4px}.shot p{margin:0;color:var(--muted);font-size:14.5px}
+.pre{opacity:.35;transform:translateY(22px)}
+.rv{transition:opacity .7s ease,transform .7s ease}
+@media (max-width:860px){.create{grid-template-columns:1fr}.shots{grid-template-columns:1fr}.stack{height:430px}.portrait{width:240px;height:240px}.stack .fc1{top:250px}.stack .fc2{top:310px}}
+@media (max-width:480px){.stack .fc1,.stack .fc2{width:160px}}
+/* more motion */
+#prog{position:fixed;left:0;top:0;height:4px;width:0;background:linear-gradient(90deg,var(--accent3),var(--accent),var(--accent2));z-index:50}
+#glow{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 22%,transparent),transparent 65%);transform:translate(-50%,-50%);z-index:0;left:-400px;top:-400px}
+#net{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.8}
+main,footer,.strip{position:relative;z-index:1}
+h2{position:relative;display:inline-block}
+h2::after{content:"";position:absolute;left:0;bottom:-6px;height:4px;width:60%;border-radius:4px;background:linear-gradient(90deg,var(--accent3),var(--accent),var(--accent2));transform-origin:left;animation:underline 1.6s ease both}
+@keyframes underline{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.svc::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.09) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s;pointer-events:none}
+.svc:hover::after{transform:translateX(120%)}
+.ico{animation:bob 4s ease-in-out infinite}
+.svc:nth-child(2n) .ico{animation-delay:-1.3s}.svc:nth-child(3n) .ico{animation-delay:-2.4s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-4deg)}}
+.steps li{transition:transform .3s}.steps li:hover{transform:translateY(-6px)}
+.steps li::before{animation:ring 3s ease-out infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+.strip.rev{border-top:0}.strip.rev div{animation-direction:reverse;animation-duration:40s}
+.btn.primary{position:relative;overflow:hidden}
+.btn.primary::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(120,100,255,.35),transparent);animation:sweep 3.2s ease-in-out infinite}
+@keyframes sweep{to{left:130%}}
+.tag{animation:tagpulse 5s ease-in-out infinite}
+@keyframes tagpulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25)}}
+/* whatsapp */
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:10px;background:#25d366;color:#06361b;font-weight:700;text-decoration:none;border-radius:999px;padding:12px 18px 12px 14px;box-shadow:0 10px 28px rgba(37,211,102,.45);animation:wapulse 2.4s infinite;transition:transform .2s}
+.wa-float:hover{transform:translateY(-3px) scale(1.03)}
+.wa-float svg{width:26px;height:26px;fill:#06361b;flex:none}
+@keyframes wapulse{0%{box-shadow:0 10px 28px rgba(37,211,102,.45),0 0 0 0 rgba(37,211,102,.55)}100%{box-shadow:0 10px 28px rgba(37,211,102,.45),0 0 0 18px rgba(37,211,102,0)}}
+.btn.wa{background:#25d366;border-color:#25d366;color:#06361b;display:inline-flex;gap:8px;align-items:center}
+.btn.wa svg{width:20px;height:20px;fill:#06361b}
+@media (max-width:480px){.wa-float span{display:none}.wa-float{padding:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pre{opacity:1;transform:none}.roles span:not(:first-child){display:none}#glow,#net{display:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="prog" aria-hidden="true"></div><div id="glow" aria-hidden="true"></div>
+<div class="hero">
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="wrap">
+<div class="bar">
+<div class="mark">Tujummal Hussain</div>
+<div class="right">
+<nav aria-label="Sections">
+<a href="#services">Services</a><a href="#create">Create</a><a href="#build">Build</a><a href="#work">Work</a><a href="#contact">Contact</a>
+</nav>
+<div class="themes" role="group" aria-label="Colour theme"><span>Theme</span>
+<button class="tc-indigo" data-p="indigo" aria-label="Indigo theme" aria-pressed="true"></button>
+<button class="tc-emerald" data-p="emerald" aria-label="Emerald theme" aria-pressed="false"></button>
+<button class="tc-sunset" data-p="sunset" aria-label="Sunset theme" aria-pressed="false"></button>
+<button class="tc-slate" data-p="slate" aria-label="Slate theme" aria-pressed="false"></button>
+</div></div>
+</div>
+<div class="herogrid">
+<div>
+<div class="pill"><i></i>Available for new clients</div>
+<span class="roles" aria-label="Social media strategist, content writer, reels creator, video editor, vibe coder"><span>Social media strategist</span><span>Content writer</span><span>Reels creator</span><span>Video editor</span><span>Vibe coder</span></span>
+<h1>Social media, content and video that bring <em>enquiries and sales</em></h1>
+<p class="lead">I plan the strategy, write the content, shoot and edit the reels, and run the Meta campaigns, then report the results in plain numbers. For brands and businesses that want steady growth instead of random posting.</p>
+<div class="btns">
+<a class="btn primary" href="#work">See sample projects</a>
+<a class="btn wa" href="https://wa.me/923205660010?text=Hi%20Tujummal%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project."><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.6-5.6-1.6l-.4-.2-4 1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.6l-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.1 3.5 1.4 3.5.9 4.1.9.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>WhatsApp me</a>
+</div>
+</div>
+<div class="stack"><div class="portrait"><img src="../assets/tujummal-hussain.jpg" width="290" height="290" alt="Portrait of Tujummal Hussain"></div>
+<div class="fcard fc1" aria-hidden="true"><div class="ph"></div><b>Reel: 3 tips in 20 seconds</b><small>Instagram · Awareness</small></div>
+<div class="fcard fc2" aria-hidden="true"><div class="ph"></div><b>Free class signup</b><small>Meta lead form · Conversion</small></div>
+</div>
+</div>
+</div>
+</div>
+<div class="strip" aria-hidden="true"><div>
+<span>Meta Ads</span><span>Instagram</span><span>Facebook</span><span>TikTok</span><span>LinkedIn</span><span>Content calendars</span><span>Lead generation</span><span>WhatsApp enquiries</span><span>Retargeting</span><span>Reporting</span><span>Content writing</span><span>Reels</span><span>Video editing</span><span>Vibe coding</span>
+<span>Meta Ads</span><span>Instagram</span><span>Facebook</span><span>TikTok</span><span>LinkedIn</span><span>Content calendars</span><span>Lead generation</span><span>WhatsApp enquiries</span><span>Retargeting</span><span>Reporting</span><span>Content writing</span><span>Reels</span><span>Video editing</span><span>Vibe coding</span>
+</div></div>
+<div class="strip rev" aria-hidden="true"><div>
+<span>Meta Ads</span><span>Instagram</span><span>Facebook</span><span>TikTok</span><span>LinkedIn</span><span>Content calendars</span><span>Lead generation</span><span>WhatsApp enquiries</span><span>Retargeting</span><span>Reporting</span><span>Content writing</span><span>Reels</span><span>Video editing</span><span>Vibe coding</span>
+<span>Meta Ads</span><span>Instagram</span><span>Facebook</span><span>TikTok</span><span>LinkedIn</span><span>Content calendars</span><span>Lead generation</span><span>WhatsApp enquiries</span><span>Retargeting</span><span>Reporting</span><span>Content writing</span><span>Reels</span><span>Video editing</span><span>Vibe coding</span>
+</div></div>
+<main>
+<div class="wrap">
+<section id="services">
+<h2>What I do</h2>
+<p class="sub">Nine services across strategy, content, video and web. Most clients start with one and add others once it is running.</p>
+<div class="grid3">
+<div class="card svc" style="--c:var(--accent)"><div class="ico">S</div><h3>Social media strategy</h3><p>Positioning, audience, content pillars, posting plan and a 90-day roadmap for Facebook, Instagram, TikTok and LinkedIn.</p></div>
+<div class="card svc" style="--c:var(--accent2)"><div class="ico">M</div><h3>Meta ads</h3><p>Campaign structure, audiences, creative testing, lead and sales campaigns, retargeting and weekly budget decisions.</p></div>
+<div class="card svc" style="--c:var(--accent3)"><div class="ico">C</div><h3>Content writing</h3><p>Blog posts, website copy, captions, hooks, ad copy and email or WhatsApp messages in the brand's voice.</p></div>
+<div class="card svc" style="--c:var(--accent4)"><div class="ico">L</div><h3>Lead generation</h3><p>Lead forms, landing pages and a follow-up routine so every enquiry is answered quickly and tracked.</p></div>
+<div class="card svc" style="--c:var(--accent)"><div class="ico">W</div><h3>Community and inbox</h3><p>Reply rules, saved replies and WhatsApp and Messenger enquiry flows that turn comments into conversations.</p></div>
+<div class="card svc" style="--c:var(--accent2)"><div class="ico">R</div><h3>Tracking and reporting</h3><p>Pixel and conversion setup, UTM links and a monthly report with spend, results and next steps.</p></div>
+<div class="card svc" style="--c:var(--accent3)"><div class="ico">V</div><h3>Reels and short video</h3><p>Ideas, hooks, scripts and finished vertical videos for Instagram, Facebook, TikTok and YouTube Shorts.</p></div>
+<div class="card svc" style="--c:var(--accent4)"><div class="ico">E</div><h3>Video editing</h3><p>Cuts, pacing, captions, sound, colour and the right export size for every platform.</p></div>
+<div class="card svc" style="--c:var(--accent)"><div class="ico">&lt;/&gt;</div><h3>Vibe coding and web builds</h3><p>Landing pages, lead forms and small tools built quickly with AI-assisted coding, then tested and refined by hand.</p></div>
+</div>
+</section>
+<section id="process">
+<h2>How a project runs</h2>
+<p class="sub">The same four steps for every client, so you always know what happens next.</p>
+<ol class="steps">
+<li><h3>Audit and goal</h3><p>Review your pages, past posts and ads. Agree one goal and how it is measured.</p></li>
+<li><h3>Plan</h3><p>Audience, offer, content pillars and a monthly calendar. Ad budget split between testing and scaling.</p></li>
+<li><h3>Run</h3><p>Publish, launch ads, answer comments and enquiries, and test new creatives each week.</p></li>
+<li><h3>Report</h3><p>Monthly numbers, what worked, what did not and the plan for the next month.</p></li>
+</ol>
+</section>
+<section id="create">
+<h2>Writing, reels and editing</h2>
+<p class="sub">One person who plans the post, writes it, films it and edits it, so the message stays the same from idea to upload.</p>
+<div class="create">
+<div class="phonewrap" aria-hidden="true"><div class="phone">
+<div class="play"></div>
+<div class="side"><b></b><b></b><b></b></div>
+<div class="cap"><span>Hook in the first second</span><span>One idea per reel</span><span>Captions on, sound optional</span></div>
+<div class="prog"><i></i></div><div class="user">@yourbrand</div>
+</div></div>
+<div class="stackcards">
+<div class="card rv"><span class="tag">Content writer</span><h3>Writing</h3><ul><li>Blog posts and website copy</li><li>Captions, hooks and ad copy</li><li>Reel and video scripts</li><li>Email and WhatsApp messages</li></ul></div>
+<div class="card rv"><span class="tag">Reels creator</span><h3>Reels</h3><ul><li>Idea and hook, then a short script</li><li>Filming guidance or shooting from your footage</li><li>Caption, hashtags and posting time</li><li>Review of views, watch time and saves</li></ul></div>
+<div class="card rv"><span class="tag">Video editor</span><h3>Editing</h3><ul><li>Cuts, pacing, transitions and sound</li><li>Subtitles and on-screen text</li><li>Colour correction and branding</li><li>Exports for 9:16, 1:1 and 16:9</li></ul></div>
+</div>
+</div>
+</section>
+<section id="build" style="padding-top:0">
+<h2>Websites and tools, built fast</h2>
+<p class="sub">Campaigns need somewhere to send people. I build landing pages, booking flows and small tools with AI-assisted coding, then test them by hand. These are sample projects for fictional businesses from my developer portfolio.</p>
+<div class="shots">
+<a class="shot rv" href="https://tajamulh193.github.io/tajamulhussain/" style="text-decoration:none;color:inherit"><div class="im"><img loading="lazy" src="../assets/projects/tidewell.jpg" width="1000" height="625" alt="Preview of a SaaS product website with a dashboard demo"></div><div class="t"><h3>SaaS website</h3><p>Product page with a live dashboard demo and interactive pricing.</p></div></a>
+<a class="shot rv" href="https://tajamulh193.github.io/tajamulhussain/" style="text-decoration:none;color:inherit"><div class="im"><img loading="lazy" src="../assets/projects/northbound.jpg" width="1000" height="625" alt="Preview of a travel website with a map-based trip planner"></div><div class="t"><h3>Travel website</h3><p>Destination pages with a map-based trip planner.</p></div></a>
+<a class="shot rv" href="https://tajamulh193.github.io/tajamulhussain/" style="text-decoration:none;color:inherit"><div class="im"><img loading="lazy" src="../assets/projects/kiln.jpg" width="1000" height="633" alt="Preview of a restaurant website"></div><div class="t"><h3>Restaurant website</h3><p>Menu, story and booking page for a local restaurant.</p></div></a>
+<a class="shot rv" href="https://tajamulh193.github.io/tajamulhussain/" style="text-decoration:none;color:inherit"><div class="im"><img loading="lazy" src="../assets/projects/slotwise.jpg" width="1000" height="625" alt="Preview of an appointment booking plugin demo"></div><div class="t"><h3>Booking plugin</h3><p>Appointment booking for clinics and salons.</p></div></a>
+<a class="shot rv" href="https://tajamulh193.github.io/tajamulhussain/" style="text-decoration:none;color:inherit"><div class="im"><img loading="lazy" src="../assets/projects/taskboard.jpg" width="1000" height="633" alt="Preview of a Kanban task board web app"></div><div class="t"><h3>Task board app</h3><p>Kanban web app for tracking campaign tasks.</p></div></a>
+<a class="shot rv" href="https://tajamulh193.github.io/tajamulhussain/" style="text-decoration:none;color:inherit;display:grid;place-items:center;text-align:center;padding:24px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff"><div><h3 style="font-size:22px">15 sample projects</h3><p style="color:#eef;margin-top:6px">Open the full developer and research portfolio</p></div></a>
+</div>
+</section>
+</div>
+<div class="band"><div class="wrap">
+<section id="work">
+<h2>Work and sample projects</h2>
+<p class="sub">Five sample projects that show how I plan, build and report. They use fictional brands and illustrative numbers, and are not client results.</p>
+<div class="tabs" role="tablist" aria-label="Sample projects" id="tabs"></div>
+<div id="panels"></div>
+</section>
+</div></div>
+<div class="wrap">
+<section id="reporting">
+<h2>What reporting looks like</h2>
+<p class="sub">One page each month. This is the layout, with no real figures.</p>
+<div class="card tablewrap">
+<table>
+<thead><tr><th>Section</th><th>What it shows</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td>Spend and results</td><td>Budget spent, leads or sales, cost per result</td><td>Shows whether the ads pay for themselves</td></tr>
+<tr><td>Best creatives</td><td>Top three ads and posts, and why they worked</td><td>Decides what gets repeated</td></tr>
+<tr><td>Audience</td><td>Which groups responded and which did not</td><td>Focuses next month's targeting</td></tr>
+<tr><td>Content</td><td>Reach, saves, shares and comments by pillar</td><td>Keeps the content plan honest</td></tr>
+<tr><td>Next month</td><td>Three actions with owners and dates</td><td>Turns the report into a plan</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="tools" style="padding-top:0">
+<h2>Tools</h2>
+<div class="tools" style="margin-top:14px">
+<span>Meta Ads Manager</span><span>Meta Business Suite</span><span>Meta Pixel</span><span>Instagram</span><span>Facebook</span><span>TikTok</span><span>LinkedIn</span><span>WhatsApp Business</span><span>Canva</span><span>Google Analytics</span><span>UTM tracking</span><span>Excel and Sheets</span><span>WordPress</span>
+</div>
+<p class="note">I also build the websites and landing pages campaigns send people to. See my <a href="https://tajamulh193.github.io/tajamulhussain/">developer and research portfolio</a>.</p>
+</section>
+</div>
+</main>
+<a class="wa-float" href="https://wa.me/923205660010?text=Hi%20Tujummal%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." aria-label="Chat with Tujummal on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.6-5.6-1.6l-.4-.2-4 1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.6l-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.1 3.5 1.4 3.5.9 4.1.9.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span>Chat on WhatsApp</span></a>
+<footer id="contact"><div class="wrap">
+<h2>Tell me what you want to grow</h2>
+<p class="sub">Send your page or website, your goal and a monthly ad budget range. I reply with a short plan and a quote.</p>
+<div class="contact">
+<div class="card"><b>WhatsApp</b><p>+92 320 5660010</p><p style="margin-top:12px"><a class="btn wa" href="https://wa.me/923205660010?text=Hi%20Tujummal%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project."><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.6-5.6-1.6l-.4-.2-4 1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.6l-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.1 3.5 1.4 3.5.9 4.1.9.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>Message me now</a></p></div>
+<div class="card"><b>Other portfolio</b><p><a href="https://tajamulh193.github.io/tajamulhussain/">Developer and researcher</a></p></div>
+</div>
+</div></footer>
+<script>
+(function(){
+var S=[
+{n:"Local restaurant",g:"Fill quiet weekday evenings with nearby diners.",
+c:["#ff6a4d,#ffb347","#3b4cf0,#8a3ffc","#12b886,#3b4cf0"],
+p:[["Reel","Kitchen at 6 pm"],["Photo","Signature dish"],["Story","Weekday offer"]],
+plan:["Meta ads within 5 km, weekday dinner offer.","Three posts a week built on kitchen, dishes and staff.","Bookings by WhatsApp with a saved reply for fast answers.","Monthly check of cost per booking and best dish posts."],
+meta:[["Campaign: Weekday bookings","l1"],["Ad set: 5 km, ages 25 to 55","l2"],["Ads: Reel, photo, carousel","l3"]],
+cal:[["Week 1","Meet the kitchen"],["Week 2","Signature dishes"],["Week 3","Guest stories"],["Week 4","Offer push"]],
+ch:[["W1",90],["W2",76],["W3",64],["W4",52],["W5",46],["W6",40]],ck:"Sample cost per booking"},
+{n:"Online course",g:"Turn free-class signups into paying students.",
+c:["#3b4cf0,#8a3ffc","#8a3ffc,#ff6a4d","#12b886,#3b4cf0"],
+p:[["Reel","One lesson in 30 s"],["Carousel","5 study mistakes"],["Ad","Free first class"]],
+plan:["Meta lead form for a free first class.","Instructor Reels with a real lesson clip.","Email and WhatsApp follow-up in the first 24 hours.","Report splits cost per signup from cost per paying student."],
+meta:[["Campaign: Free class leads","l1"],["Ad set: Students and parents","l2"],["Ads: Lesson clip, testimonial, offer","l3"]],
+cal:[["Week 1","Lesson clips"],["Week 2","Study tips"],["Week 3","Student stories"],["Week 4","Enrol push"]],
+ch:[["W1",88],["W2",80],["W3",66],["W4",58],["W5",49],["W6",43]],ck:"Sample cost per lead"},
+{n:"Local clinic",g:"A steady flow of appointment requests from nearby residents.",
+c:["#12b886,#3b4cf0","#3b4cf0,#2fb8ff","#8a3ffc,#12b886"],
+p:[["Photo","Meet the team"],["Carousel","Care tips"],["Ad","Book by chat"]],
+plan:["Message ads that open a chat with the front desk.","Tips, team introductions and patient stories, with consent.","Review request sent after each visit.","Quiet-day offers switched on only when the calendar has gaps."],
+meta:[["Campaign: Appointment chats","l1"],["Ad set: 10 km, adults","l2"],["Ads: Team, tips, offer","l3"]],
+cal:[["Week 1","Meet the team"],["Week 2","Care tips"],["Week 3","Patient stories"],["Week 4","Gap offers"]],
+ch:[["W1",85],["W2",72],["W3",63],["W4",55],["W5",47],["W6",42]],ck:"Sample cost per chat"},
+{n:"E-commerce shop",g:"Move first-time visitors to a first purchase.",
+c:["#ff6a4d,#8a3ffc","#ffb347,#ff6a4d","#3b4cf0,#12b886"],
+p:[["Reel","Unboxing"],["Photo","Best seller"],["Ad","Free delivery"]],
+plan:["Pixel and purchase tracking set up first.","Catalogue ads for best sellers, retargeting for cart visitors.","Creator and customer videos as ad creative.","Weekly budget moved to the ads with the lowest cost per order."],
+meta:[["Campaign: Sales","l1"],["Ad sets: New visitors, cart abandoners","l2"],["Ads: Unboxing, review, offer","l3"]],
+cal:[["Week 1","Product stories"],["Week 2","Customer videos"],["Week 3","Gift guides"],["Week 4","Offer push"]],
+ch:[["W1",92],["W2",78],["W3",67],["W4",57],["W5",50],["W6",44]],ck:"Sample cost per order"},
+{n:"Mobile app",g:"Install the app and bring people back in week one.",
+c:["#8a3ffc,#3b4cf0","#2fb8ff,#3b4cf0","#ff6a4d,#8a3ffc"],
+p:[["Reel","Feature in 15 s"],["Carousel","How it works"],["Ad","Install now"]],
+plan:["App install campaign with short feature videos.","LinkedIn and Instagram content on use cases.","Retargeting of people who installed but did not sign up.","Report tracks cost per install and cost per active user."],
+meta:[["Campaign: App installs","l1"],["Ad set: Interest groups, lookalikes","l2"],["Ads: Feature clips, demo, offer","l3"]],
+cal:[["Week 1","Feature clips"],["Week 2","Use cases"],["Week 3","User stories"],["Week 4","Install push"]],
+ch:[["W1",87],["W2",75],["W3",62],["W4",54],["W5",47],["W6",41]],ck:"Sample cost per install"}
+];
+var tabs=document.getElementById('tabs'),panels=document.getElementById('panels');
+function tok(x){return x.replace(/#3b4cf0|#2fb8ff/g,'var(--accent)').replace(/#8a3ffc/g,'var(--accent2)').replace(/#ff6a4d|#ffb347/g,'var(--accent3)').replace(/#12b886/g,'var(--accent4)')}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+S.forEach(function(s,i){
+var b=document.createElement('button');b.setAttribute('role','tab');b.id='st'+i;b.setAttribute('aria-controls','sp'+i);b.setAttribute('aria-selected',i===0?'true':'false');b.textContent=s.n;tabs.appendChild(b);
+var p=document.createElement('div');p.className='card panel'+(i===0?' on':'');p.id='sp'+i;p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby','st'+i);
+p.innerHTML='<div class="case"><div><span class="flag">Sample project, fictional brand</span><h3>'+esc(s.n)+'</h3><p>Goal: '+esc(s.g)+'</p><ul>'+s.plan.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+
+'<div class="mini">Sample content</div><div class="posts">'+s.p.map(function(x,k){return '<div class="post" style="background:linear-gradient(135deg,'+tok(s.c[k])+')"><small>'+esc(x[0])+'</small><b>'+esc(x[1])+'</b></div>'}).join('')+'</div></div>'+
+'<div><div class="mini" style="margin-top:0">Meta campaign structure</div><div class="tree">'+s.meta.map(function(x){return '<div class="'+x[1]+'">'+esc(x[0])+'</div>'}).join('')+'</div>'+
+'<div class="mini">Four-week content plan</div><div class="cal">'+s.cal.map(function(x){return '<div><b>'+esc(x[0])+'</b>'+esc(x[1])+'</div>'}).join('')+'</div>'+
+'<div class="mini">'+esc(s.ck)+', illustrative trend</div><div class="chart" role="img" aria-label="Illustrative falling cost trend over six weeks">'+s.ch.map(function(x){return '<div><i style="height:'+x[1]+'%"></i>'+x[0]+'</div>'}).join('')+'</div></div></div>';
+panels.appendChild(p);
+});
+var bs=[].slice.call(tabs.children);
+function select(t){bs.forEach(function(b){var on=b===t;b.setAttribute('aria-selected',on?'true':'false');document.getElementById(b.getAttribute('aria-controls')).classList.toggle('on',on)})}
+bs.forEach(function(b,i){
+b.addEventListener('click',function(){select(b)});
+b.addEventListener('keydown',function(e){var n=null;
+if(e.key==='ArrowRight')n=bs[(i+1)%bs.length];
+if(e.key==='ArrowLeft')n=bs[(i+bs.length-1)%bs.length];
+if(n){n.focus();select(n);e.preventDefault()}});
+});
+})();
+</script>
+<script>
+(function(){
+var root=document.documentElement,btns=[].slice.call(document.querySelectorAll('.themes button'));
+function setP(p){
+if(p==='indigo')root.removeAttribute('data-palette');else root.setAttribute('data-palette',p);
+btns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-p')===p?'true':'false')});
+try{localStorage.setItem('th-palette',p)}catch(e){}
+}
+btns.forEach(function(b){b.addEventListener('click',function(){setP(b.getAttribute('data-p'))})});
+try{var sv=localStorage.getItem('th-palette');if(sv)setP(sv)}catch(e){}
+if('IntersectionObserver' in window){
+var els=[].slice.call(document.querySelectorAll('.rv'));
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}})},{threshold:.15});
+els.forEach(function(el){var r=el.getBoundingClientRect();if(r.top>window.innerHeight){el.classList.add('pre');io.observe(el)}});
+}
+})();
+</script>
+<script>
+(function(){
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var prog=document.getElementById('prog');
+function onScroll(){var h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(h>0?scrollY/h*100:0)+'%'}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+if(reduce)return;
+var glow=document.getElementById('glow');
+addEventListener('pointermove',function(e){glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'},{passive:true});
+[].slice.call(document.querySelectorAll('.svc,.shot,.stackcards .card')).forEach(function(c){
+c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(700px) rotateX('+(-y*6)+'deg) rotateY('+(x*8)+'deg) translateY(-4px)'});
+c.addEventListener('pointerleave',function(){c.style.transform=''});
+});
+var cv=document.getElementById('net');if(!cv)return;var ctx=cv.getContext('2d'),pts=[],W,H;
+function size(){var r=cv.parentNode.getBoundingClientRect();W=cv.width=r.width;H=cv.height=r.height;pts=[];var n=Math.round(W*H/16000);for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4})}
+size();addEventListener('resize',size);
+function tick(){ctx.clearRect(0,0,W,H);
+for(var i=0;i<pts.length;i++){var a=pts[i];a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;
+ctx.fillStyle='rgba(255,255,255,.7)';ctx.beginPath();ctx.arc(a.x,a.y,1.6,0,6.3);ctx.fill();
+for(var j=i+1;j<pts.length;j++){var b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;if(d<9000){ctx.strokeStyle='rgba(255,255,255,'+(.22*(1-d/9000))+')';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}}
+requestAnimationFrame(tick)}
+tick();
+})();
+</script>
+</body>
+</html>
